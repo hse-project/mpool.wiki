@@ -2,6 +2,9 @@ Mpool can be installed from release packages in a few simple steps.
 These instructions cover both the `mpool` and `mpool-kmod` packages,
 which reside in different repos.
 
+Install using the package manager appropriate for your distro, such as
+`yum` for RHEL 7 and `dnf` for RHEL 8.  The examples below use `dnf`.
+
 # mpool-kmod package
 
 Download and install the latest `mpool-kmod`

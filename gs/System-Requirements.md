@@ -27,22 +27,11 @@ Mpool may build and run on other Linux 64-bit distributions, but
 only those listed above have been tested.
 
 
-# Library Requirements
-
-Depending on your distribution and configuration, you may need to
-install `sos`.
-
-
 # Version Requirements
 
 You must install a supported combination of releases
-from the `mpool` and `mpool-kmod` repos.
-The table below specifies the supported combinations, referred
-to as mpool *stacks*.
-
-| Mpool Stack | mpool version | mpool-kmod version |
-| :-- | --: | --: |
-| s0 | r1.7.0 | r1.7.0 |
+from the `mpool` and `mpool-kmod` repos.  Please review the
+[release notes](Release-Notes) for details.
 
 To further simplify deployment, we are collaborating with the Linux community
 to get mpool upstream and into popular distributions.
