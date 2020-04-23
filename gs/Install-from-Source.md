@@ -5,6 +5,9 @@ When installing the packages built, use the package manager appropriate for
 your distro, such as `yum` for RHEL 7 or `dnf` for RHEL 8.
 The examples below use `dnf`.
 
+> Build and install from the `mpool-kmod` repo before the `mpool` repo.
+
+
 # Prerequisites
 
 To build mpool, you must first install all required prerequisites as specified
@@ -18,11 +21,20 @@ Clone the latest release tag from the `mpool-kmod`
 which contains the mpool kernel module source.
 Releases are named `rX.Y.Z` (e.g., `r1.7.0`).
 
+For example
+
+    $ git clone https://github.com/hse-project/mpool-kmod.git
+    $ cd mpool-kmod
+    $ git checkout r1.7.0
+
 Build and install as follows (with paths adjusted for your platform):
 
-    $ cd mpool-kmod
     $ make package
     $ sudo dnf install -y builds/release.el8/mpool-kmod-master-*.rpm
+
+Validate that the kernel module loaded correctly by confirming that `mpool`
+appears in the output of the `lsmod` command.  If it does not appear,
+try manually loading the kernel module using `sudo modprobe mpool`.
 
 If you update your kernel, you will need to re-build and install the
 mpool kernel module.
@@ -35,9 +47,14 @@ Clone the latest release tag from the `mpool`
 which contains the mpool user-space API and CLI source.
 Releases are named `rX.Y.Z` (e.g., `r1.7.0`).
 
+For example
+
+    $ git clone https://github.com/hse-project/mpool.git
+    $ cd mpool
+    $ git checkout r1.7.0
+
 Build and install as follows (with paths adjusted for your platform):
 
-    $ cd mpool
     $ make package
     $ sudo dnf install -y builds/release.el8/mpool-master-*.rpm
     $ sudo dnf install -y builds/release.el8/mpool-devel-master-*.rpm
