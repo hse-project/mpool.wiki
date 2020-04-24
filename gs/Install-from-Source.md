@@ -27,10 +27,11 @@ For example
     $ cd mpool-kmod
     $ git checkout r1.7.0
 
-Build and install as follows (with paths adjusted for your platform):
+Build and install as follows (with paths adjusted for your platform
+and release):
 
     $ make package
-    $ sudo dnf install -y builds/release.el8/mpool-kmod-master-*.rpm
+    $ sudo dnf install -y builds/release.el8/mpool-kmod-1.7.0*.rpm
 
 Validate that the kernel module loaded correctly by confirming that `mpool`
 appears in the output of the `lsmod` command.  If it does not appear,
@@ -53,9 +54,9 @@ For example
     $ cd mpool
     $ git checkout r1.7.0
 
-Build and install as follows (with paths adjusted for your platform):
+Build and install as follows (with paths adjusted for your platform
+and release):
 
     $ make package
-    $ sudo dnf install -y builds/release.el8/mpool-master-*.rpm
-    $ sudo dnf install -y builds/release.el8/mpool-devel-master-*.rpm
-
+    $ sudo dnf install -y builds/release.el8/mpool-1.7.0*.rpm
+    $ sudo dnf install -y builds/release.el8/mpool-devel-1.7.0*.rpm
