@@ -36,8 +36,8 @@ parameters.
 | `gid` | GID | Group owner | 0 | Yes |
 | `mode` | MODE | Mode bits controlling access | 0600 | Yes |
 | `label` | LABEL | String value to help identify an mpool | raw | Yes |
-| `spare_pct_capacity` | STGSP | % of capacity media class designated as spare | 5 | Yes |
-| `spare_pct_staging` | CAPSP | % of staging media class designated as spare | 5 | Yes |
+| `spare_pct_capacity` | CAPSP | % of capacity media class designated as spare | 5 | Yes |
+| `spare_pct_staging` | STGSP | % of staging media class designated as spare | 5 | Yes |
 
 
 Most mpool parameters can be modified at any time with the `mpool set`
