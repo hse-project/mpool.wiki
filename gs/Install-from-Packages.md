@@ -1,31 +1,10 @@
-Mpool can be installed from release packages in a few simple steps.
-These instructions cover both the `mpool` and `mpool-kmod` packages,
-which reside in different repos.
-
+Mpool user-space components can be installed from release packages
+in a few simple steps.
 Install using the package manager appropriate for your distro, such as
-`yum` for RHEL 7 and `dnf` for RHEL 8.  The examples below use `dnf`.
+`yum` for RHEL 7 or `dnf` for RHEL 8.  The examples below use `dnf`.
 
-> Install the `mpool-kmod` package before the `mpool` packages.
-
-
-# mpool-kmod package
-
-Download and install the latest `mpool-kmod`
-[package](https://github.com/hse-project/mpool-kmod/releases)
-for your distro and kernel, which contains the mpool kernel module.
-Package names start with `mpool-kmod-X.Y.Z`, where `X.Y.Z` is the version.
-
-For example
-
-    $ sudo dnf install -y mpool-kmod-1.7.0*.rpm
-
-Validate that the kernel module loaded correctly by confirming that `mpool`
-appears in the output of the `lsmod` command.  If it does not appear,
-try manually loading the kernel module using `sudo modprobe mpool`.
-
-If you update your kernel, you will need to install the corresponding
-version of the `mpool-kmod` package.
-
+> Build and install the mpool kernel module from [source](Install-from-Source)
+> **before** installing the mpool user-space components from release packages.
 
 # mpool packages
 
@@ -38,5 +17,5 @@ Package names start with `mpool-X.Y.Z` and `mpool-devel-X.Y.Z`, where
 
 For example
 
-    $ sudo dnf install -y mpool-1.7.0*.rpm
-    $ sudo dnf install -y mpool-devel-1.7.0*.rpm
+    $ sudo dnf install -y mpool-X.Y.Z*.rpm
+    $ sudo dnf install -y mpool-devel-X.Y.Z*.rpm

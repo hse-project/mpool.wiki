@@ -19,19 +19,19 @@ in the [release notes](Release-Notes).
 Clone the latest release tag from the `mpool-kmod`
 [repo](https://github.com/hse-project/mpool-kmod/releases),
 which contains the mpool kernel module source.
-Releases are named `rX.Y.Z` (e.g., `r1.7.0`).
+Releases are named `rX.Y.Z`, where `X.Y.Z` is the version.
 
 For example
 
     $ git clone https://github.com/hse-project/mpool-kmod.git
     $ cd mpool-kmod
-    $ git checkout r1.7.0
+    $ git checkout rX.Y.Z
 
-Build and install as follows (with paths adjusted for your platform
-and release):
+Build and install as follows, with paths adjusted for your platform
+and release:
 
     $ make package
-    $ sudo dnf install -y builds/release.el8/mpool-kmod-1.7.0*.rpm
+    $ sudo dnf install -y builds/release/kmod-mpool-<kernel release>-X.Y.Z*.rpm
 
 Validate that the kernel module loaded correctly by confirming that `mpool`
 appears in the output of the `lsmod` command.  If it does not appear,
@@ -46,17 +46,17 @@ mpool kernel module.
 Clone the latest release tag from the `mpool`
 [repo](https://github.com/hse-project/mpool/releases),
 which contains the mpool user-space API and CLI source.
-Releases are named `rX.Y.Z` (e.g., `r1.7.0`).
+Releases are named `rX.Y.Z`, where `X.Y.Z` is the version.
 
 For example
 
     $ git clone https://github.com/hse-project/mpool.git
     $ cd mpool
-    $ git checkout r1.7.0
+    $ git checkout rX.Y.Z
 
-Build and install as follows (with paths adjusted for your platform
-and release):
+Build and install as follows, with paths adjusted for your platform
+and release:
 
     $ make package
-    $ sudo dnf install -y builds/release.el8/mpool-1.7.0*.rpm
-    $ sudo dnf install -y builds/release.el8/mpool-devel-1.7.0*.rpm
+    $ sudo dnf install -y builds/release*/mpool-X.Y.Z*.rpm
+    $ sudo dnf install -y builds/release*/mpool-devel-X.Y.Z*.rpm
