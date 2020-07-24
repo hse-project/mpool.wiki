@@ -2,7 +2,8 @@ Mpool can be built and installed from source in a few simple steps.
 These instructions cover both the `mpool` and `mpool-kmod` source repos.
 
 When installing the packages built, use the package manager appropriate for
-your distro, such as `yum` for RHEL 7 or `dnf` for RHEL 8.
+your distro, such as `yum` for RHEL 7, `dnf` for RHEL 8,
+or `apt-get` for Ubuntu 18.04.
 The examples below use `dnf`.
 
 > Build and install from the `mpool-kmod` repo before the `mpool` repo.
@@ -27,11 +28,12 @@ For example
     $ cd mpool-kmod
     $ git checkout rX.Y.Z
 
-Build and install as follows, with paths adjusted for your platform
-and release:
+Build and install as follows:
 
     $ make package
-    $ sudo dnf install -y builds/release/kmod-mpool-<kernel release>-X.Y.Z*.rpm
+    $ sudo dnf install builds/$(uname -n)/$(uname -r)/rpm/release/kmod-mpool-$(uname -r)-X.Y.Z*.rpm
+
+> For release `r1.7.1` use package path `builds/release/`.
 
 Validate that the kernel module loaded correctly by confirming that `mpool`
 appears in the output of the `lsmod` command.  If it does not appear,
@@ -54,9 +56,10 @@ For example
     $ cd mpool
     $ git checkout rX.Y.Z
 
-Build and install as follows, with paths adjusted for your platform
-and release:
+Build and install as follows:
 
     $ make package
-    $ sudo dnf install -y builds/release*/mpool-X.Y.Z*.rpm
-    $ sudo dnf install -y builds/release*/mpool-devel-X.Y.Z*.rpm
+    $ sudo dnf install builds/$(uname -n)/rpm/release/mpool-X.Y.Z*.rpm
+    $ sudo dnf install builds/$(uname -n)/rpm/release/mpool-devel-X.Y.Z*.rpm
+
+> For release `r1.7.1` use package path `builds/release*/`.

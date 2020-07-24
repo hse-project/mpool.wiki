@@ -12,6 +12,7 @@ to as mpool stacks.
 | Mpool Stack | mpool version | mpool-kmod version |
 | :-- | --: | --: |
 | MPS-1 | r1.7.1 | r1.7.1 |
+| MPS-2 | r1.8.0 | r1.8.0 |
 
 To further simplify deployment, we are collaborating with the Linux community
 to get mpool upstream and into popular distributions.
@@ -20,6 +21,22 @@ to get mpool upstream and into popular distributions.
 # mpool Release Notes
 
 Releases of the mpool user-space API and CLI.
+
+
+## mpool r1.8.0
+
+* Adds support for Ubuntu 18.04.4.
+* Package names are now CPack-based.
+* Internal revisions based on presubmission feedback from upstream maintainers.
+
+### Known Issues
+
+* None
+
+### Issues Fixed
+
+* Various found in internal testing.
+
 
 ## mpool r1.7.1
 
@@ -39,6 +56,22 @@ Reissue of initial release to revise package and kernel module naming.
 
 Releases of the mpool kernel module.
 
+
+## mpool-kmod r1.8.0
+
+* Adds support for Ubuntu 18.04.4.
+* Package names are now CPack-based.
+* Internal revisions based on presubmission feedback from upstream maintainers.
+
+### Known Issues
+
+* None
+
+### Issues Fixed
+
+* Various found in internal testing.
+
+
 ## mpool-kmod r1.7.1
 
 Reissue of initial release to revise package and kernel module naming.
@@ -57,17 +90,48 @@ Reissue of initial release to revise package and kernel module naming.
 
 Depending on your distribution and configuration, you may need to
 install one or more of the following to build or run the mpool stack.
-Install using the package manager
-appropriate for your distro, such as `yum` for RHEL 7 or `dnf` for RHEL 8.
+Install using the package manager appropriate for your distro,
+such as `yum` for RHEL 7, `dnf` for RHEL 8, or `apt-get` for Ubuntu 18.04.
 
-| Prerequisite | Notes |
+## mpool-kmod Repo Prerequisites
+
+| RHEL | Notes |
 | :-- | :-- |
-| `sos` | |
-| `rsync` | |
-| `groupinstall "Development Tools"` | |
-| `kernel-devel-$(uname -r)` | |
-| `kernel-headers-$(uname -r)` | |
-| `elfutils-libelf-devel` | |
-| `libuuid-devel` | |
-| `openssl-devel` | |
-| Cmake 3.6 or newer | Download from [cmake.org](https://cmake.org/download/) |
+| groupinstall "Development Tools" | |
+| kernel-headers-$(uname -r) | |
+| kernel-devel-$(uname -r) | |
+| elfutils-libelf-devel | |
+| CMake 2.8.12 or newer | CMake 3.6 or newer for release 1.7.1 |
+
+
+| Ubuntu | Notes |
+| :-- | :-- |
+| build-essential | |
+| CMake 2.8.12 or newer | CMake 3.6 or newer for release 1.7.1 |
+
+
+## mpool Repo Prerequisites
+
+May also require prerequisites specified for the `mpool-kmod` repo.
+
+| RHEL | Notes |
+| :-- | :-- |
+| sos | |
+| rsync | |
+| libuuid-devel | |
+| openssl-devel | |
+| CMake 2.8 or newer | CMake 3.6 or newer for release 1.7.1 |
+
+
+| Ubuntu | Notes |
+| :-- | :-- |
+| libblkid-dev | |
+| gettext | |
+| autopoint | |
+| autoconf | |
+| bison | |
+| libtool | |
+| pkg-config | |
+| CMake 2.8 or newer | CMake 3.6 or newer for release 1.7.1 |
+
+
