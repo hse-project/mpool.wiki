@@ -12,6 +12,7 @@ Ubuntu 18.04.  The examples below use `dnf`.
     $ modinfo mpool
     $ dnf list | grep mpool
     $ dmesg -T | grep -i mpool
+    $ dmesg | egrep '(WARN|BUG|mpc_ioctl)'
     $ sudo mpool get -Tv
     $ sudo mpool list
     $ sudo mpool list -Yv
