@@ -2,9 +2,8 @@ Mpool user-space components can be installed from release packages
 in a few simple steps.
 
 > Follow the [instructions](Install-from-Source) to install all dependencies
-> for your platform, and to build and install the mpool kernel module from
-> source,  **before** installing the mpool user-space components from
-> release packages.
+> for your platform, and to build and install the `mpool-kmod` repo from
+> source,  **before** installing the `mpool` repo release packages.
 
 # Download mpool Packages
 
@@ -22,15 +21,16 @@ Install the mpool packages for your platform as follows.
 
 ## RHEL 7
 
-    $ sudo yum install mpool-X.Y.Z*.rpm
-    $ sudo yum install mpool-devel-X.Y.Z*.rpm
+    $ sudo yum install ./mpool-X.Y.Z*.rpm
+    $ sudo yum install ./mpool-devel-X.Y.Z*.rpm
 
 ## RHEL 8
 
-    $ sudo dnf install mpool-X.Y.Z*.rpm
-    $ sudo dnf install mpool-devel-X.Y.Z*.rpm
+    $ sudo dnf install ./mpool-X.Y.Z*.rpm
+    $ sudo dnf install ./mpool-devel-X.Y.Z*.rpm
 
 ## Ubuntu 18.04
 
-    $ sudo apt-get install mpool_X.Y.Z*.deb
-    $ sudo apt-get install mpool-devel_X.Y.Z*.deb
+    $ sudo apt-get install ./mpool_X.Y.Z*.deb
+    $ sudo apt-get install ./mpool-devel_X.Y.Z*.deb
+
