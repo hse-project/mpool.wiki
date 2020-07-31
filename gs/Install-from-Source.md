@@ -8,12 +8,6 @@ These instructions cover both the `mpool` and `mpool-kmod` source repos.
 
 Install dependencies for your platform.
 
-> If you do not plan to install [HSE](https://github.com/hse-project/hse/wiki)
-> to use with mpool, **and** you are building `mpool` or `mpool-kmod` r1.8.0
-> or later, then it is not necessary to upgrade CMake on your system.
-> In this case, the default version of CMake is sufficient.
-
-
 ## RHEL 7
 
 Download CMake [3.11.4](https://github.com/Kitware/CMake/releases/tag/v3.11.4)
@@ -28,17 +22,14 @@ Install the following tools, libraries, and headers.
 
 Install the following tools, libraries, and headers.
 
-    $ sudo dnf install "@Development Tools" kernel-headers-$(uname -r) kernel-devel-$(uname -r) elfutils-libelf-devel sos rsync libuuid-devel openssl-devel
+    $ sudo dnf install "@Development Tools" cmake kernel-headers-$(uname -r) kernel-devel-$(uname -r) elfutils-libelf-devel sos rsync libuuid-devel openssl-devel
 
 
 ## Ubuntu 18.04
 
-Download CMake [3.13.2](https://github.com/Kitware/CMake/releases/tag/v3.13.2)
-or later and [install](https://cmake.org/install/) on your system.
-
 Install the following tools, libraries, and headers.
 
-    $ sudo apt-get install build-essential libblkid-dev gettext autopoint autoconf bison libtool pkg-config
+    $ sudo apt-get install build-essential cmake libblkid-dev gettext autopoint autoconf bison libtool pkg-config
 
 
 # Build mpool-kmod Repo
