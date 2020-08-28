@@ -27,3 +27,8 @@
 
 * [Concepts](Concepts)
 * [API Reference](API-Reference)
+
+
+**Explore mpool Internals**
+
+* [Kernel Module](Kernel-Module)
