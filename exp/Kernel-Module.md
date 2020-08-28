@@ -1,7 +1,7 @@
 The following presents an overview of the mpool kernel module architecture
-and the key data structures that it maintains.
+and its key data structures.
 We start with a description of these data structures to provide context for
-the subsequent discussion of the architecture.
+the subsequent architecture discussion.
 
 The reader is assumed to have reviewed the [concepts](Concepts) section of
 this Wiki, which introduces the mpool operational and object models,
@@ -80,32 +80,31 @@ not discussed further in this section.
 
 ## mpool Control
 
-* Implements the `struct file_operations` noted above
+* Implements `struct file_operations`
 * Translates ioctls into calls to the mpool API, mblock API, mlog API, or
 mcache API components
 
-Source files: `mpctl.[h|c]`
+Source files: `mpctl.[hc]`
 
 
 ## mcache API
 
-* Implements the `struct vm_operations_struct` and
-`address_space_operations` noted above
+* Implements `struct vm_operations_struct` and `struct address_space_operations`
 * Implements the mcache map management functions for memory-mapping an
 arbitrary collection of mblocks and registers the associated VMA with
 the Reaper component
 * Uses the mblock API component to read mblock data to satisfy page
 faults (relationship not shown in the block diagram)
 
-Source files: `mcache.[h|c]`
+Source files: `mcache.[hc]`
  
 
 ## Reaper
 
-* Proactively manages mblock data in the page cache, based on
+* Proactively evicts mblock data from the page cache, based on
 object-level metrics, to avoid excess memory pressure
 
-Source files: `reaper.[h|c]`
+Source files: `reaper.[hc]`
 
 
 ## mpool API
@@ -115,37 +114,37 @@ deactivate, etc.
 * Uses the SB component to initialize the superblocks on a media class
 volume when creating an mpool or adding a media class, and to read the
 superblocks when activating an mpool
-* Uses the Metadata Mgr component to load mpool properties and MDC-1/N
-metadata from MDC-0, and client mblock and mlog metadata from MDC-1/N,
+* Uses the Metadata Mgr component to load mpool properties and MDC-1/255
+metadata from MDC-0, and client mblock and mlog metadata from MDC-1/255,
 when activating an mpool
 * Uses the Metadata Mgr component to update mpool properties in MDC-0,
 e.g., if a media class volume is added to the mpool
 
-Source files: `mp.[h|c]`
+Source files: `mp.[hc]`
 
 ## mblock API
 
 * Implements the mblock management functions: allocate, write, commit,
 read, delete, etc.
 * Uses the Metadata Mgr component to reserve storage space (via the Space Map
-component) when allocating an mblock; to store metadata for the mblock in its
-associated MDC-K when committing it; and to record end-of-life for the mblock
+component) when allocating an mblock; store metadata for the mblock in its
+associated MDC-K when committing it; and record end-of-life for the mblock
 in its associated MDC-K when deleting it
 * Uses the Device Operations component to write and read mblock data
 
-Source files: `mblock.[h|c]`
+Source files: `mblock.[hc]`
 
 ## mlog API
 
 * Implements the mlog management functions: allocate, commit, append, flush,
 read, erase, etc.
 * Uses the Metadata Mgr component to reserve storage space (via the Space Map
-component) when allocating an mlog; to store metadata for the mlog in its
-associated MDC-K when committing it; to record a new generation number for the
+component) when allocating an mlog; store metadata for the mlog in its
+associated MDC-K when committing it; record a new generation number for the
 mlog in its associated MDC-K when erasing it; etc.
 * Uses the Device Operations component to write and read mlog data
 
-Source files: `mlog.[h|c]`, `mlog_utils.[h|c]`
+Source files: `mlog.[hc]`, `mlog_utils.[hc]`
 
 
 ## MDC API
@@ -154,40 +153,41 @@ Source files: `mlog.[h|c]`, `mlog_utils.[h|c]`
 metadata
 * Uses the mlog API component, which it wraps
 
-Source files: `mdc.[h|c]`
+Source files: `mdc.[hc]`
 
 ## Metadata Mgr
 
 * Provides services for reading and updating mpool metadata, stored in MDC-0
-and MDC-1/N, to the mpool API, mblock API, and mlog API components
+and MDC-1/255, to the mpool API, mblock API, and mlog API components
 * Uses the MDC API component to read, append, and compact the MDCs for an
-mpool.  When compacting MDC-0, also uses the SB component to update the
-superblocks storing the MDC-0 metadata (relationship not shown in the block
-diagram).
+mpool
+* Uses the SB component when compacting MDC-0 to update the superblocks
+storing the MDC-0 metadata (relationship not shown in the block diagram)
 * Uses the Space Map component to reserve storage space when allocating an
-mlog or mblock.
+mlog or mblock
 
-Source files: `pmd.[h|c]`, `pmd_obj.[h|c]`
+Source files: `pmd.[hc]`, `pmd_obj.[hc]`
 
 
 ## Space Map
 
-* Implements a free space map for each media class volume in an active mpool
-* Free space maps are maintained in memory only.  When an mpool is activated,
-the free space map is reconstructed from the metadata for live mlog and mblock
-objects read from MDC-0 and MDC-1/N.  The space occupied by MDC-0 is populated
+* Implements a free-space map for each media class volume in an active mpool
+
+Free-space maps are maintained in memory only.  When an mpool is activated,
+the free-space map is reconstructed from the metadata for live mlog and mblock
+objects read from MDC-0 and MDC-1/255.  The space occupied by MDC-0 is populated
 from its superblock metadata.
 
-Source files: `smap.[h|c]`
+Source files: `smap.[hc]`
 
 
 ## SB
 
-* Provides utilities to initialize, read, update, and erase superblocks.
+* Provides utilities to initialize, read, update, and erase superblocks
 * Maintains multiple copies of superblocks for recovery in the event of
-corruption.
+corruption
 
-Source files: `sb.[h|c]`
+Source files: `sb.[hc]`
 
 
 ## Device Operations
@@ -195,14 +195,14 @@ Source files: `sb.[h|c]`
 * Provides facilities to write, read, erase, and flush mblock and mlog data
 * Generates BIOs to the block stack
 
-Source files: `pd.[h|c]`
+Source files: `pd.[hc]`
 
 
 ## Miscellaneous
 
 Utilities of interest not shown in the block diagram include
-* `omf*.[h|c]` for translating structures to and from their little-endian
+* `omf*.[hc]` for translating structures to and from their little-endian
 on-media format
-* `upgrade.[h|c]` for managing on-media format changes when compacting MDCs
-* `evc.[h|c]` and `merr.[h|c]` providing event counters and error logging,
-respectively
+* `upgrade.[hc]` for managing on-media format changes when compacting MDCs
+* `evc.[hc]` which provides event counters
+* `merr.[hc]` which provides error logging
