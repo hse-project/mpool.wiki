@@ -192,7 +192,7 @@ Source files: `sb.[hc]`
 
 ## Device Operations
 
-* Provides facilities to write, read, erase, and flush mblock and mlog data
+* Provides facilities to write, read, discard, and flush mblock and mlog data
 * Generates BIOs to the block stack
 
 Source files: `pd.[hc]`
