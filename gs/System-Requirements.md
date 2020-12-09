@@ -21,12 +21,12 @@ be helpful in creating and verifying a balanced configuration.
 Linux&reg; 64-bit operating system distribution
 
 * Red Hat&reg; Enterprise Linux&reg; 8.2 (RHEL 8.2)
-* Red Hat&reg; Enterprise Linux&reg; 8.1 (RHEL 8.1)
-* Red Hat&reg; Enterprise Linux&reg; 7.7 (RHEL 7.7)
 * Ubuntu&reg; 18.04.4 LTS
+* Red Hat&reg; Enterprise Linux&reg; 7.9 (RHEL 7.9), which received only
+limited release testing
 
 Mpool may build and run on other Linux 64-bit distributions, but
-only those listed above have been tested.
+only those listed above have been tested with the latest release.
 
 
 # Version Requirements
@@ -34,6 +34,3 @@ only those listed above have been tested.
 You must install a supported combination of releases
 from the `mpool` and `mpool-kmod` repos.  Please review the
 [release notes](Release-Notes) for details.
-
-To further simplify deployment, we are collaborating with the Linux community
-to get mpool upstream and into popular distributions.

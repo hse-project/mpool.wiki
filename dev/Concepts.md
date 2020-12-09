@@ -1,15 +1,6 @@
 The following describes mpool concepts that are important to understand for
 developing mpool client applications and making effective use of the mpool API.
 
-> We are collaborating with the Linux community to get mpool upstream and
-> into popular distributions. This process will likely result
-> in changes to the mpool operational model, API, and CLI.
-> Hence, we cannot ensure backward compatibility of the mpool API or CLI
-> for client applications.
-> We will strive to maintain backward compatibility of the mpool on-media
-> format so that existing mpools can be upgraded to newer versions.
-
-
 # Mpool Model
 
 The mpool operational model is intentionally aligned to that of

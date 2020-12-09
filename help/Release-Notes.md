@@ -12,14 +12,24 @@ to as mpool stacks.
 | :-- | --: | --: |
 | MPS-1 | r1.7.1 | r1.7.1 |
 | MPS-2 | r1.8.0 | r1.8.0 |
-
-To further simplify deployment, we are collaborating with the Linux community
-to get mpool upstream and into popular distributions.
+| MPS-3 | r1.9.0 | r1.9.0 |
 
 
 # mpool Release Notes
 
 Releases of the mpool user-space API and CLI.
+
+## mpool r1.9.0
+
+* Bug fixes only
+
+### Known Issues
+
+* None
+
+### Issues Fixed
+
+* Various found in internal testing.
 
 
 ## mpool r1.8.0
@@ -54,6 +64,19 @@ Reissue of initial release to revise package and kernel module naming.
 # mpool-kmod Release Notes
 
 Releases of the mpool kernel module.
+
+
+## mpool-kmod r1.9.0
+
+* Bug fixes only
+
+### Known Issues
+
+* None
+
+### Issues Fixed
+
+* Various found in internal testing.
 
 
 ## mpool-kmod r1.8.0
